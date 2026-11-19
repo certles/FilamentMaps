@@ -1,0 +1,64 @@
+@import 'leaflet/dist/leaflet.css';
+
+.fi-maps-map {
+    position: relative;
+    z-index: 0; /* keeps Leaflet panes below Filament dropdowns and modals */
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-lg, 0.5rem);
+    border: 1px solid var(--color-gray-200, #e5e7eb);
+    background: var(--color-gray-100, #f3f4f6);
+}
+
+.dark .fi-maps-map {
+    border-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
+    background: var(--color-gray-800, #1f2937);
+}
+
+.fi-maps-map .leaflet-container,
+.fi-maps-map.leaflet-container {
+    font: inherit;
+    font-size: 0.75rem;
+}
+
+.fi-maps-marker {
+    color: var(--primary-600, #d97706);
+    background: none;
+    border: 0;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
+}
+
+.fi-maps-coordinates {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 40rem) {
+    .fi-maps-coordinates {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.fi-maps-column-cell {
+    padding: 0.5rem 0.75rem;
+}
+
+.fi-maps-column .fi-maps-map {
+    border-radius: var(--radius-md, 0.375rem);
+    /* Clicks go to the table row (record URL or action), not to the preview. */
+    pointer-events: none;
+}
+
+.fi-maps-column .leaflet-control-attribution {
+    font-size: 0.5625rem;
+    line-height: 1.2;
+    padding: 0 0.25rem;
+}
+
+.fi-maps-empty {
+    color: var(--color-gray-400, #9ca3af);
+    font-size: 0.875rem;
+}

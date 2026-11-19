@@ -1,0 +1,45 @@
+{
+    "name": "certles/filament-maps",
+    "description": "Reliable map fields for Filament: location picker, table column and infolist entry that work in tabs, repeaters, modals and SPA mode.",
+    "keywords": ["filament", "filamentphp", "laravel", "map", "leaflet", "openstreetmap", "location", "geolocation"],
+    "license": "MIT",
+    "type": "library",
+    "require": {
+        "php": "^8.2",
+        "filament/filament": "^4.0|^5.0",
+        "spatie/laravel-package-tools": "^1.16"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Certles\\FilamentMaps\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Certles\\FilamentMaps\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Certles\\FilamentMaps\\FilamentMapsServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
