@@ -1,4 +1,5 @@
 @import 'leaflet/dist/leaflet.css';
+@import '@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css';
 
 .fi-maps-map {
     position: relative;
@@ -61,4 +62,97 @@
 .fi-maps-empty {
     color: var(--color-gray-400, #9ca3af);
     font-size: 0.875rem;
+}
+
+/* Search ------------------------------------------------------------------ */
+
+.fi-maps-toolbar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.fi-maps-toolbar > .fi-icon-btn {
+    flex: none;
+    margin: 0; /* Filament gives icon buttons a negative margin */
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-lg, 0.5rem);
+    border: 1px solid var(--color-gray-200, #e5e7eb);
+    background: var(--color-white, #fff);
+}
+
+.dark .fi-maps-toolbar > .fi-icon-btn {
+    border-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
+    background: color-mix(in oklab, var(--color-white, #fff) 5%, transparent);
+}
+
+.fi-maps-search {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.fi-maps-search-results {
+    position: absolute;
+    z-index: 30; /* above Leaflet panes (z-index: 0 container) */
+    inset-inline: 0;
+    top: calc(100% + 0.25rem);
+    max-height: 16rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    border-radius: var(--radius-lg, 0.5rem);
+    border: 1px solid var(--color-gray-200, #e5e7eb);
+    background: var(--color-white, #fff);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.dark .fi-maps-search-results {
+    border-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
+    background: var(--color-gray-900, #111827);
+}
+
+.fi-maps-search-result {
+    padding: 0.5rem 0.625rem;
+    border-radius: var(--radius-md, 0.375rem);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    cursor: pointer;
+}
+
+.fi-maps-search-result.fi-active {
+    background: var(--color-gray-100, #f3f4f6);
+}
+
+.dark .fi-maps-search-result.fi-active {
+    background: color-mix(in oklab, var(--color-white, #fff) 8%, transparent);
+}
+
+.fi-maps-search-status,
+.fi-maps-locate-status {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.875rem;
+    color: var(--color-gray-500, #6b7280);
+}
+
+/* Shapes ------------------------------------------------------------------ */
+
+.fi-maps-shape {
+    stroke: var(--primary-600, #d97706);
+    fill: var(--primary-500, #f59e0b);
+    fill-opacity: 0.2;
+    stroke-width: 3;
+}
+
+.fi-maps-geojson .leaflet-pm-toolbar .button-container.active .leaflet-buttons-control-button {
+    background-color: var(--primary-100, #fef3c7);
+}
+
+.fi-maps-geojson-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
 }

@@ -1,12 +1,24 @@
 {
     "name": "certles/filament-maps",
-    "description": "Reliable map fields for Filament: location picker, table column and infolist entry that work in tabs, repeaters, modals and SPA mode.",
-    "keywords": ["filament", "filamentphp", "laravel", "map", "leaflet", "openstreetmap", "location", "geolocation"],
+    "description": "Reliable map fields for Filament: location picker with address search, GeoJSON drawing, table column and infolist entries that work in tabs, repeaters, modals and SPA mode.",
+    "keywords": [
+        "filament",
+        "filamentphp",
+        "laravel",
+        "map",
+        "leaflet",
+        "openstreetmap",
+        "location",
+        "geolocation",
+        "geocoding",
+        "geojson",
+        "polygon"
+    ],
     "license": "MIT",
     "type": "library",
     "require": {
         "php": "^8.2",
-        "filament/filament": "^4.0|^5.0",
+        "filament/filament": "^4.16|^5.11",
         "spatie/laravel-package-tools": "^1.16"
     },
     "require-dev": {

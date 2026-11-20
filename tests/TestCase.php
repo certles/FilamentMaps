@@ -39,4 +39,9 @@ abstract class TestCase extends Orchestra
             FilamentMapsServiceProvider::class,
         ];
     }
+
+    protected function defineEnvironment($app): void
+    {
+        $app['config']->set('cache.default', 'array');
+    }
 }

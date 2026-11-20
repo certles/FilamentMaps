@@ -1,13 +1,17 @@
 // Builds the prebuilt assets shipped with the package (resources/dist), so that
 // consumers never need Node, Vite or a build step: `php artisan filament:assets`
-// publishes these files.
+// publishes these files. Each component is loaded only on pages that use it.
 import * as esbuild from 'esbuild'
 
 const watch = process.argv.includes('--watch')
 
 const jsOptions = {
-    entryPoints: ['resources/js/components/map.js'],
-    outfile: 'resources/dist/components/map.js',
+    entryPoints: {
+        'components/map': 'resources/js/components/map.js',
+        'components/location-picker': 'resources/js/components/location-picker.js',
+        'components/geojson-map': 'resources/js/components/geojson-map.js',
+    },
+    outdir: 'resources/dist',
     bundle: true,
     format: 'esm',
     platform: 'browser',
@@ -15,6 +19,10 @@ const jsOptions = {
     minify: !watch,
     sourcemap: watch ? 'inline' : false,
     legalComments: 'none',
+    // One Leaflet copy per bundle; leaflet-geoman's global `L` is replaced by
+    // that import, so the package never relies on window.L.
+    alias: { leaflet: './node_modules/leaflet/dist/leaflet-src.js' },
+    inject: ['resources/js/lib/leaflet-inject.js'],
     logLevel: 'info',
 }
 

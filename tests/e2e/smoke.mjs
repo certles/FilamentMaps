@@ -39,7 +39,12 @@ async function shot(page, name) {
 /** Visible map containers on the page with their size and marker offset from the centre. */
 async function maps(page, scope = 'body') {
     return page.evaluate((scopeSelector) => {
-        const root = document.querySelector(scopeSelector) ?? document.body
+        // A missing scope (e.g. a modal that is not open yet) has no maps.
+        const root = document.querySelector(scopeSelector)
+
+        if (!root) {
+            return []
+        }
 
         return [...root.querySelectorAll('.fi-maps-map')]
             .filter((element) => element.offsetParent !== null)
@@ -75,7 +80,11 @@ function centred(map) {
 async function waitForMaps(page, count, scope = 'body') {
     await page.waitForFunction(
         ({ count: expected, scopeSelector }) => {
-            const root = document.querySelector(scopeSelector) ?? document.body
+            const root = document.querySelector(scopeSelector)
+
+            if (!root) {
+                return false
+            }
 
             return [...root.querySelectorAll('.fi-maps-map.leaflet-container')].filter((element) => element.offsetParent !== null).length >= expected
         },

@@ -1,5 +1,5 @@
 // Builds art/cover.jpg (2560x1440) for the Filament plugin directory and the
-// product page: a hi-res screenshot of the sandbox (Pro tab with a drawn area)
+// product page: a hi-res screenshot of the sandbox ("Search & draw" tab with a drawn area)
 // placed into a simple composition. Dev tool only.
 //
 //   FM_BASE_URL=http://127.0.0.1:8930 FM_EMAIL=... FM_PASSWORD=... node bin/make-cover.mjs
@@ -28,7 +28,7 @@ await page.waitForURL(/\/admin(\/)?$/)
 await page.goto(`${BASE}/admin/places`)
 await page.getByRole('row', { name: /Kraków/ }).getByRole('link', { name: 'Edit' }).click()
 await page.waitForURL(/edit$/)
-await page.getByRole('tab', { name: 'Pro' }).click()
+await page.getByRole('tab', { name: 'Search & draw' }).click()
 await page.locator('.fi-maps-geojson').scrollIntoViewIfNeeded()
 
 const hasShapes = await page.locator('.fi-maps-geojson path.fi-maps-shape').count()
@@ -81,7 +81,7 @@ li:before{content:"";width:12px;height:12px;border-radius:50%;background:#d97706
 </style></head><body>
 <div class="text"><h1>Filament Maps</h1>
 <p>Map fields for Filament that keep working in tabs, modals, repeaters and SPA mode.</p>
-<ul><li>Location picker, table column, infolist entry</li><li>Address search and reverse geocoding <b>(Pro)</b></li><li>Draw polygons, lines and markers <b>(Pro)</b></li><li>OpenStreetMap, no API key</li></ul>
+<ul><li>Location picker, table column, infolist entries</li><li>Address search and reverse geocoding</li><li>Draw polygons, lines and markers</li><li>OpenStreetMap, no API key</li></ul>
 <span class="badge">Filament 4 &amp; 5</span></div>
 <div class="shot a"><img src="file://${resolve(TMP, 'drawing.png')}"></div>
 <div class="shot b"><img src="file://${resolve(TMP, 'picker.png')}"></div>

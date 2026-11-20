@@ -1,6 +1,6 @@
 // Records the README / product page demos from the sandbox app into art/.
 // Dev tool only (not shipped). Needs ffmpeg and a running sandbox with the
-// Pro package and FakeGeocoder (local environment).
+// "Search & draw" tab and FakeGeocoder (local environment).
 //
 //   FM_BASE_URL=http://127.0.0.1:8930 FM_EMAIL=... FM_PASSWORD=... node bin/record-demos.mjs [name ...]
 //
@@ -125,13 +125,13 @@ const demos = {
         await page.waitForTimeout(1500)
     },
 
-    // Pro: address search fills the point and the address field.
+    // Address search fills the point and the address field.
     async 'address-search'(page) {
         await page.goto(`${BASE}/admin/places`)
         await page.getByRole('row', { name: /Warsaw/ }).getByRole('link', { name: 'Edit' }).click()
         await page.waitForURL(/edit$/)
         await page.waitForTimeout(500)
-        await clickLocator(page, page.getByRole('tab', { name: 'Pro' }))
+        await clickLocator(page, page.getByRole('tab', { name: 'Search & draw' }))
         await page.evaluate(() => window.scrollBy(0, 170))
         await waitForTiles(page, '.fi-maps-location')
         const search = page.locator('.fi-maps-location').getByRole('combobox')
@@ -147,12 +147,12 @@ const demos = {
         await page.waitForTimeout(1800)
     },
 
-    // Pro: draw a polygon and a marker.
+    // Draw a polygon and a marker.
     async 'drawing'(page) {
         await page.goto(`${BASE}/admin/places`)
         await page.getByRole('row', { name: /Kraków/ }).getByRole('link', { name: 'Edit' }).click()
         await page.waitForURL(/edit$/)
-        await clickLocator(page, page.getByRole('tab', { name: 'Pro' }))
+        await clickLocator(page, page.getByRole('tab', { name: 'Search & draw' }))
         await page.locator('.fi-maps-geojson').scrollIntoViewIfNeeded()
         await page.evaluate(() => window.scrollBy(0, 220))
         await waitForTiles(page, '.fi-maps-geojson')

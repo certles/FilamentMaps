@@ -2,11 +2,13 @@
 
 ## 1.0.0 — unreleased
 
-First release.
+First release. Requires Filament 4.16+ or 5.11+.
 
 - `MapPicker` form field: click, drag or type the point; one JSON column or separate latitude/longitude columns.
-- `MapColumn` table column and `MapEntry` infolist entry.
+- `LocationPicker` form field: address search with keyboard support, the address of the picked point written to a field, "use my location".
+- `GeoJsonPicker` form field: draw, edit, drag and remove markers, lines, polygons and rectangles; GeoJSON validation and a shape limit.
+- `MapColumn` table column, `MapEntry` and `GeoJsonEntry` infolist entries.
 - Maps are created when they become visible and resized on every layout change: hidden tabs, collapsed sections, repeaters, modals, slide-overs and SPA mode.
-- Leaflet with OpenStreetMap tiles, no API key, prebuilt assets (no build step).
+- Server-side geocoding (Photon by default) with caching and per-user rate limiting; custom providers through the `Geocoder` interface; `FakeGeocoder` for tests.
+- Leaflet with OpenStreetMap tiles, no API key, prebuilt assets loaded only where used.
 - English and Polish translations.
-- Filament 4.x and 5.x.

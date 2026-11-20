@@ -34,4 +34,44 @@ return [
         'max_zoom' => 19,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Geocoding
+    |--------------------------------------------------------------------------
+    |
+    | Address search and reverse geocoding run on the server, so API keys of
+    | paid providers never reach the browser. The default provider is Photon
+    | (OpenStreetMap data, no key). The public instance is for fair use only:
+    | https://photon.komoot.io — for heavier use, self-host Photon and change
+    | the URL, or bind your own Certles\FilamentMapsPro\Geocoding\Geocoder.
+    |
+    */
+
+    'geocoding' => [
+
+        'photon' => [
+            'url' => env('FILAMENT_MAPS_PHOTON_URL', 'https://photon.komoot.io'),
+
+            // Languages the instance supports. Others fall back to "default"
+            // (local names). The public instance supports only these.
+            'languages' => ['default', 'de', 'en', 'fr'],
+
+            'timeout' => 5,
+        ],
+
+        // Sent with every request; identify your application.
+        'user_agent' => env('FILAMENT_MAPS_USER_AGENT'),
+
+        'results' => 5,
+
+        // Seconds. Identical queries are answered from the cache.
+        'cache_ttl' => [
+            'search' => 60 * 60 * 24,
+            'reverse' => 60 * 60 * 24 * 30,
+        ],
+
+        // Requests per minute per user (or IP for guests).
+        'rate_limit' => 30,
+    ],
+
 ];
