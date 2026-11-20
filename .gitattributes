@@ -1,0 +1,14 @@
+# Kept out of the Composer dist archive (composer require downloads only the code).
+/.github export-ignore
+/art export-ignore
+/bin export-ignore
+/docs export-ignore
+/site export-ignore
+/tests export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/phpunit.xml.dist export-ignore
+*.gif binary
+*.jpg binary

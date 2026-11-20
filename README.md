@@ -1,5 +1,7 @@
 # Filament Maps
 
+![Filament Maps](https://raw.githubusercontent.com/certles/FilamentMaps/main/art/cover.jpg)
+
 Map fields for [Filament](https://filamentphp.com) v4 and v5 that keep working where map plugins usually break: hidden tabs, collapsed sections, repeaters, modals, slide-overs and SPA mode.
 
 - **`MapPicker`** form field: click the map, drag the marker or type the coordinates.
@@ -7,6 +9,14 @@ Map fields for [Filament](https://filamentphp.com) v4 and v5 that keep working w
 - **`MapEntry`** infolist entry: a read-only map on view pages.
 
 Leaflet with OpenStreetMap tiles. No API key, no build step: the package ships prebuilt assets.
+
+![Map picker in a tab: click and drag the marker](https://raw.githubusercontent.com/certles/FilamentMaps/main/art/map-picker.gif)
+
+![Map picker in a modal action, map preview in the table](https://raw.githubusercontent.com/certles/FilamentMaps/main/art/modal-and-table.gif)
+
+### Need address search or drawing?
+
+[Filament Maps Pro](#filament-maps-pro) adds address search with reverse geocoding and GeoJSON drawing (polygons, lines, markers). The free package stays complete and is not limited in any way.
 
 ## Requirements
 
@@ -112,6 +122,18 @@ composer test   # Pest, Filament 4 and 5 in CI
 ```
 
 `tests/e2e/smoke.mjs` runs a Playwright check against a sandbox app (tabs, collapsed section with a repeater, modal, infolist, SPA navigation, console errors).
+
+## Filament Maps Pro
+
+A paid add-on that builds on this package:
+
+- **`LocationPicker`**: address search with suggestions, the address of the picked point written to a field of your choice, "use my location".
+- **`GeoJsonPicker`** and **`GeoJsonEntry`**: draw, edit and show polygons, rectangles, lines and markers, saved as GeoJSON.
+- Geocoding runs on your server (keys stay secret, results are cached, users are rate limited). Photon by default, or your own provider.
+
+![Address search fills the point and the address field](https://raw.githubusercontent.com/certles/FilamentMaps/main/art/address-search.gif)
+
+![Drawing a service area](https://raw.githubusercontent.com/certles/FilamentMaps/main/art/drawing.gif)
 
 ## License
 
