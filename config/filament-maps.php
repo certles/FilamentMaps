@@ -43,7 +43,7 @@ return [
     | paid providers never reach the browser. The default provider is Photon
     | (OpenStreetMap data, no key). The public instance is for fair use only:
     | https://photon.komoot.io — for heavier use, self-host Photon and change
-    | the URL, or bind your own Certles\FilamentMapsPro\Geocoding\Geocoder.
+    | the URL, or bind your own Certles\FilamentMaps\Geocoding\Geocoder.
     |
     */
 
