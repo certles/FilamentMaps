@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-09
+
+Maintenance: CI actions pinned to commit SHAs, Dependabot, security policy. No code changes.
+
 ## 1.0.0 — 2026-11-28
 
 First release. Requires Filament 4.16+ or 5.11+.
