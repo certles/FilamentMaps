@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-10
+
+Maintenance: prebuilt assets rebuilt with esbuild 0.28.2; Playwright 1.65.2 (end-to-end tests) and actions/checkout v7 (CI). No changes to the PHP code or to behaviour.
+
 ## 1.0.1 — 2026-12-09
 
 Maintenance: CI actions pinned to commit SHAs, Dependabot, security policy. No code changes.
