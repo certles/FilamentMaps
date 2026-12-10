@@ -6,7 +6,7 @@
         "dev": "node bin/build.mjs --watch"
     },
     "devDependencies": {
-        "esbuild": "^0.25.0",
+        "esbuild": "^0.28.2",
         "playwright": "^1.65.2"
     },
     "dependencies": {
