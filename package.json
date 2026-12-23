@@ -7,7 +7,7 @@
     },
     "devDependencies": {
         "esbuild": "^0.28.2",
-        "playwright": "^1.65.2"
+        "playwright": "^1.66.0"
     },
     "dependencies": {
         "@geoman-io/leaflet-geoman-free": "^2.20.8",
