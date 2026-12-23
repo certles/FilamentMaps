@@ -10,7 +10,7 @@
         "playwright": "^1.65.2"
     },
     "dependencies": {
-        "@geoman-io/leaflet-geoman-free": "^2.20.8",
+        "@geoman-io/leaflet-geoman-free": "^2.20.9",
         "leaflet": "^1.9.4"
     }
 }
